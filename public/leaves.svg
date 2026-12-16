@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 360">
+ <g fill="#71644d" opacity=".14">
+ <path d="M592 2Q330 112 66 307Q260 157 592 -8M422 71Q260 113 97 146Q221 128 420 77M363 105Q348 191 251 309Q347 205 368 106"/>
+ <path id="leaf" d="M0 0Q50 -24 112 -7Q61 -11 0 0"/>
+ <use href="#leaf" transform="translate(425 62) rotate(126)"/><use href="#leaf" transform="translate(424 60) rotate(151) scale(1.6)"/>
+ <use href="#leaf" transform="translate(367 108) rotate(97) scale(1.5)"/><use href="#leaf" transform="translate(363 110) rotate(172) scale(1.5)"/>
+ <use href="#leaf" transform="translate(265 103) rotate(199)"/><use href="#leaf" transform="translate(240 110) rotate(157) scale(.8)"/>
+ <use href="#leaf" transform="translate(313 217) rotate(110) scale(.75)"/><use href="#leaf" transform="translate(315 217) rotate(142)"/>
+ <use href="#leaf" transform="translate(210 209) rotate(165) scale(1.3)"/><use href="#leaf" transform="translate(200 215) rotate(130) scale(1.2)"/>
+ </g>
+</svg>

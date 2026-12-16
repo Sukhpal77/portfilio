@@ -1,0 +1,159 @@
+{
+  "name": "Sukhpal Singh",
+  "role": "Full Stack Developer | AI Engineer",
+  "edition": "2026",
+  "experience": "2+ years",
+  "location": "Chandigarh, India",
+  "education": "Master of Computer Applications (MCA)",
+  "specialty": "Full stack development & AI agents",
+  "intro": "I build web apps and AI tools with React, Python and FastAPI, from course recommendations to log analysis.",
+  "about": "At Aerin IT Services, I build learning tools and HR software in Chandigarh.",
+  "invitation": "Have a project or an engineering role in mind? Get in touch by email or phone.",
+  "extra": "",
+  "photo": "/sukhpal.webp",
+  "resume": "/Sukhpal-Singh.pdf",
+  "email": "sukhpalsingh0333@gmail.com",
+  "github": "https://github.com/Sukhpal77",
+  "linkedin": "https://linkedin.com/in/sukhpalsingh77",
+  "website": "",
+  "skills": {
+    "Frontend": "React.js, Next.js, TypeScript, Tailwind CSS",
+    "Backend": "Python, FastAPI, Node.js, Express.js",
+    "Databases": "PostgreSQL, MongoDB, Redis",
+    "Artificial intelligence": "LangChain, LangGraph, RAG, LLMs, AI Agents, Amazon Bedrock, pgvector, MCP",
+    "Cloud and DevOps": "AWS, Docker, Jenkins, GitHub Actions",
+    "APIs & access": "REST, OpenAPI, Socket.IO, WebSocket, JWT, RBAC",
+    "Testing & version control": "Playwright, Git, GitHub"
+  },
+  "projects": [
+    {
+      "title": "Athena AI",
+      "category": "Learning management",
+      "lead": "A learning platform",
+      "accent": "powered by AI.",
+      "mark": "ATHENA",
+      "tools": ["FastAPI", "LangGraph", "LangChain", "pgvector"],
+      "description": "Athena AI helps learners find course material, practice with quizzes and choose what to study next.",
+      "image": "",
+      "url": "",
+      "features": [
+        "Create quiz questions from course content using retrieval-augmented generation.",
+        "Search learning material by meaning with PostgreSQL and pgvector.",
+        "Recommend courses based on the learner’s context."
+      ]
+    },
+    {
+      "title": "HRMS",
+      "category": "HR automation",
+      "lead": "Attendance and leave",
+      "accent": "in one place.",
+      "mark": "HRMS",
+      "tools": ["React", "Express.js", "PostgreSQL", "Node.js"],
+      "description": "Employees track their attendance and request leave. HR teams review records, calculate payroll and prepare progress reports.",
+      "image": "",
+      "url": "",
+      "features": [
+        "Track attendance and manage leave requests.",
+        "Separate employee and administrator access with role-based permissions.",
+        "Use PostgreSQL queries for payroll calculations and reporting."
+      ]
+    },
+    {
+      "title": "Gather",
+      "category": "Real-time chat · Personal project",
+      "lead": "Conversations delivered",
+      "accent": "in real time.",
+      "mark": "GATHER",
+      "tools": ["Next.js", "Socket.IO", "Node.js", "MongoDB"],
+      "description": "Gather is a real-time chat application for one-to-one and group conversations.",
+      "image": "",
+      "url": "",
+      "features": [
+        "Send messages and files in direct or group chats.",
+        "Deliver live updates with Socket.IO and Node.js.",
+        "Manage access with cookie-based authentication and role permissions."
+      ]
+    },
+    {
+      "title": "LogIQ",
+      "mark": "LOGIQ",
+      "category": "Incident analysis · Personal project",
+      "lead": "From application logs",
+      "accent": "to possible causes.",
+      "description": "LogIQ makes incident history searchable and helps developers investigate why a service failed.",
+      "features": [
+        "Search for earlier incidents to compare similar symptoms.",
+        "Use PostgreSQL and pgvector to retrieve relevant incident history.",
+        "Review AI-assisted root-cause analysis alongside the logs."
+      ],
+      "tools": ["Next.js", "FastAPI", "pgvector", "Redis"],
+      "image": "",
+      "url": ""
+    },
+    {
+      "title": "Agentic AI Applications",
+      "category": "AI workflows · Project collection",
+      "lead": "AI agents for",
+      "accent": "multi-step tasks.",
+      "mark": "AGENTS",
+      "tools": ["Python", "LangGraph", "LLMs"],
+      "description": "Applications that connect language models with tools and retrieval to work through a sequence of tasks.",
+      "image": "",
+      "url": "",
+      "features": [
+        "Break a request into steps and track the state of the task.",
+        "Retrieve context for a language model before it responds.",
+        "Connect model decisions to application tools."
+      ]
+    }
+  ],
+  "process": [
+    [
+      "First",
+      "Define",
+      "the problem",
+      "I start with the user’s goal and decide what a good result looks like.",
+      "Users",
+      "Scope",
+      "Goals"
+    ],
+    [
+      "Then",
+      "Design",
+      "the flow",
+      "I map the screens, API calls and data each step needs.",
+      "UI",
+      "APIs",
+      "Data"
+    ],
+    [
+      "Next",
+      "Build",
+      "in stages",
+      "I connect the interface to backend services and add AI where it helps.",
+      "React",
+      "Python",
+      "AI"
+    ],
+    [
+      "Finally",
+      "Test",
+      "and ship",
+      "I check key flows in Playwright, review errors and automate releases.",
+      "Tests",
+      "CI/CD",
+      "AWS"
+    ]
+  ],
+  "phone": "+91 99916 23677",
+  "employment": "Full-Stack Developer at Aerin IT Services Pvt. Ltd.",
+  "tenure": "August 2024 – Present",
+  "degree": "Chandigarh University · 2022–2024",
+  "bachelor": "BCA · Baba Farid Group of Institutions · 2018–2021",
+  "recognition": [
+    "Rising Star Award · Aerin IT Services, 2025",
+    "First prize, Technical Exhibition · IoT-based pill dispensing machine, Chandigarh University",
+    "Node.js & React JS · Infosys Springboard, November 2022"
+  ],
+  "resumeName": "Sukhpal_Singh_AI_Engineer_Full_Stack_Resume.pdf"
+}
