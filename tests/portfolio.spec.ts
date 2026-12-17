@@ -150,6 +150,29 @@ test("navigation, details, focus return, resume and contact information", async 
   await page.getByRole("link", { name: "Contact", exact: true }).click();
   await expect(page.locator(".stage")).toHaveAttribute("data-stop", "contact");
 });
+test("refresh returns to the hero after scrolling or linking to Work", async ({ page }) => {
+  await open(page);
+  const stage = page.locator(".stage");
+  await at(page, 2);
+  await page.reload();
+  await expect(stage).toHaveAttribute("data-stop", "home");
+  await page.getByRole("link", { name: "Work", exact: true }).click();
+  await expect(stage).toHaveAttribute("data-stop", "project-1");
+  await page.reload();
+  await expect(stage).toHaveAttribute("data-stop", "home");
+  expect(await page.evaluate(() => [scrollY, location.hash])).toEqual([0, ""]);
+});
+test("a small scroll on About settles back on About", async ({ page }) => {
+  await page.goto("/#about");
+  const start = await page.evaluate(() => innerHeight);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
+  await page.mouse.wheel(0, Math.round(start * 0.12));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(start);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(start);
+  await expect(page.locator(".stage")).toHaveAttribute("data-stop", "about");
+  await page.getByText("Explore selected work").click();
+  await expect(page.locator(".stage")).toHaveAttribute("data-stop", "project-1");
+});
 test("timed entrance, hover, scrolling, scan, flip, reverse and performance", async ({
   page,
 }) => {

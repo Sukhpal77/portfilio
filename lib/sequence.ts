@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { attachCardHover } from "./card-hover";
 
 import { p } from "./data";
 const names = [
@@ -65,6 +65,13 @@ function choreography(root: HTMLElement, portrait: boolean) {
     orbit: 0,
   };
   let oldPosition = -1;
+  let aspect = root.clientHeight / root.clientWidth;
+  const resize = new ResizeObserver(() => {
+    aspect = root.clientHeight / root.clientWidth;
+    paint();
+  });
+  resize.observe(root);
+  let oldRead = -1;
   function paint() {
     const { x, y, angle, scale, turn, orbit } = state;
     pass.style.left = x + "%";
@@ -77,7 +84,7 @@ function choreography(root: HTMLElement, portrait: boolean) {
         Math.sin(r) *
           scale *
           (portrait ? 18 : 28) *
-          (root.clientHeight / root.clientWidth)) *
+          aspect) *
       8;
     const pivotY = (y - Math.cos(r) * scale * (portrait ? 18 : 28)) * 5;
     const d =
@@ -94,7 +101,11 @@ function choreography(root: HTMLElement, portrait: boolean) {
     paths.forEach((path) => path.setAttribute("d", d));
     pass.style.setProperty("--flip", turn + "deg");
     pass.classList.toggle("resting", turn === 174);
-    counter.textContent = String(Math.round(state.read)).padStart(3, "0") + "%";
+    const read = Math.round(state.read);
+    if (read !== oldRead) {
+      counter.textContent = String(read).padStart(3, "0") + "%";
+      oldRead = read;
+    }
     if (oldPosition !== orbit) {
       drawDeck(cards, dots, orbit);
       oldPosition = orbit;
@@ -220,12 +231,25 @@ function choreography(root: HTMLElement, portrait: boolean) {
   move(16.66, 17.35, { turn: 174, angle: -1.1 });
   t.from(".closing", { yPercent: 47, opacity: 0, duration: 0.27 }, 16.36);
   paint();
-  return t;
+  return { timeline: t, resize };
 }
 
+let checkedInitialNavigation = false;
+
 export function animatePortfolio(root: HTMLElement) {
-  gsap.registerPlugin(ScrollTrigger);
+  if (!checkedInitialNavigation) {
+    checkedInitialNavigation = true;
+    const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    if (navigation?.type === "reload") {
+      history.scrollRestoration = "manual";
+      if (location.hash) {
+        history.replaceState(history.state, "", location.pathname + location.search);
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }
   const mm = gsap.matchMedia();
+  mm.add("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)", () => attachCardHover(root));
   mm.add(
     {
       small: "(max-aspect-ratio: 1/1), (max-width: 700px)",
@@ -234,7 +258,7 @@ export function animatePortfolio(root: HTMLElement) {
     },
     (ctx) => {
       const { small, reduced } = ctx.conditions!;
-      const timeline = choreography(root, small);
+      const { timeline, resize } = choreography(root, small);
       const cards = Array.from(root.querySelectorAll<HTMLElement>(".project"));
       const views = Array.from(
         root.querySelectorAll<HTMLElement>("[data-view]"),
@@ -244,8 +268,8 @@ export function animatePortfolio(root: HTMLElement) {
       const index = () => clamp((scrollY / height()) * last);
       let page = -1,
         frame = 0,
-        delay = 0,
-        settled = Math.round(index());
+        delay = 0;
+      let visual = index();
       let travel: gsap.core.Tween | undefined,
         intro: gsap.core.Tween | undefined;
       function draw(pos: number) {
@@ -269,8 +293,8 @@ export function animatePortfolio(root: HTMLElement) {
         clearTimeout(delay);
         const y = (height() * clamp(n)) / last;
         const finish = () => {
-          settled = clamp(n);
           scrollTo(0, y);
+          visual = clamp(n);
           draw(clamp(n));
           if (focus) {
             const el = views.find((v) => !v.inert);
@@ -305,17 +329,29 @@ export function animatePortfolio(root: HTMLElement) {
         clearTimeout(delay);
         delay = window.setTimeout(() => {
           if (document.querySelector("dialog[open]")) return;
-          const value = index(),
-            delta = value - settled;
-          const step = Math.abs(delta) >= 0.08 && Math.abs(delta) < 0.5;
-          go(step ? settled + Math.sign(delta) : Math.round(value));
+          go(Math.round(index()));
         }, 270);
       }
       function follow() {
         intro?.kill();
         settle();
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(() => draw(index()));
+        if (reduced) {
+          draw(index());
+          return;
+        }
+        if (frame) return;
+        const render = () => {
+          const target = index();
+          visual += (target - visual) * 0.24;
+          if (Math.abs(target - visual) < 0.002) {
+            visual = target;
+            frame = 0;
+          } else {
+            frame = requestAnimationFrame(render);
+          }
+          draw(visual);
+        };
+        frame = requestAnimationFrame(render);
       }
       function destination(hash: string) {
         return hash === "#work" ? 2 : names.indexOf(hash.slice(1));
@@ -369,8 +405,9 @@ export function animatePortfolio(root: HTMLElement) {
         clearTimeout(delay);
         const selected = cards.findIndex((c) => c.dataset.current === "true");
         if (viewOf(page) === "work" && selected >= 0) {
-          settled = 2 + selected;
+          const settled = 2 + selected;
           scrollTo(0, (height() * settled) / last);
+          visual = settled;
           draw(settled);
         }
       }
@@ -390,13 +427,8 @@ export function animatePortfolio(root: HTMLElement) {
         intro = timeline
           .time(0, false)
           .tweenTo(3, { duration: 3, ease: "none", overwrite: true });
-      const trigger = ScrollTrigger.create({
-        start: 0,
-        end: "max",
-        onUpdate: follow,
-      });
       root.addEventListener("click", click);
-      window.addEventListener("scroll", settle, { passive: true });
+      window.addEventListener("scroll", follow, { passive: true });
       window.addEventListener("keydown", key);
       window.addEventListener("popstate", back);
       window.addEventListener("wheel", interrupt, { passive: true });
@@ -406,11 +438,11 @@ export function animatePortfolio(root: HTMLElement) {
         clearTimeout(delay);
         cancelAnimationFrame(frame);
         modalObserver.disconnect();
-        trigger.kill();
+        resize.disconnect();
         intro?.kill();
         timeline.kill();
         root.removeEventListener("click", click);
-        window.removeEventListener("scroll", settle);
+        window.removeEventListener("scroll", follow);
         window.removeEventListener("keydown", key);
         window.removeEventListener("popstate", back);
         window.removeEventListener("wheel", interrupt);

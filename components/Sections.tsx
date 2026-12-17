@@ -259,6 +259,8 @@ export function Details({
               />
             )}
             <p>{active.description}</p>
+            <strong>How it works</strong>
+            <p>{active.approach}</p>
             <strong>Features</strong>
             <ul>
               {active.features.map((line) => (
@@ -282,15 +284,8 @@ export function Details({
                   />
                 </a>
               )}
-              <a
-                href={
-                  "mailto:" +
-                  p.email +
-                  "?subject=" +
-                  encodeURIComponent("Question about " + active.title)
-                }
-              >
-                Ask about this project{" "}
+              <a href={p.github} target="_blank" rel="noopener noreferrer">
+                View GitHub profile{" "}
                 <ArrowUpRight aria-hidden="true" size={15} className="inline" />
               </a>
             </div>

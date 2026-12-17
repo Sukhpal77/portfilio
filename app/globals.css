@@ -245,6 +245,10 @@ a:not(.pill, .dots a):hover,
   pointer-events: none;
   z-index: 4;
 }
+.pass-suspension {
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+}
 .spin {
   transform-style: preserve-3d;
   transform: rotateY(var(--flip, 0deg));
@@ -1070,7 +1074,7 @@ dialog::backdrop {
     margin: 1.45cqh 0 0.8cqh;
   }
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (any-hover: none) {
   .pass.resting .spin {
     animation: sway 4.8s ease-in-out infinite;
   }

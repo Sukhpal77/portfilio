@@ -10,6 +10,9 @@ import { p } from "@/lib/data";
 export const metadata: Metadata = {
   title: p.name + " — " + p.role,
   description: p.intro,
+  icons: {
+    icon: [{ url: p.photo, type: "image/webp" }],
+  },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

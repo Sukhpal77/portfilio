@@ -34,6 +34,7 @@
       "mark": "ATHENA",
       "tools": ["FastAPI", "LangGraph", "LangChain", "pgvector"],
       "description": "Athena AI helps learners find course material, practice with quizzes and choose what to study next.",
+      "approach": "Course content is searchable by meaning through PostgreSQL and pgvector. Retrieved material supports quiz generation, while learner context informs course recommendations.",
       "image": "",
       "url": "",
       "features": [
@@ -50,6 +51,7 @@
       "mark": "HRMS",
       "tools": ["React", "Express.js", "PostgreSQL", "Node.js"],
       "description": "Employees track their attendance and request leave. HR teams review records, calculate payroll and prepare progress reports.",
+      "approach": "The application separates employee and administrator access. Attendance and leave records feed the HR workflow, with PostgreSQL queries supporting payroll calculations and reports.",
       "image": "",
       "url": "",
       "features": [
@@ -66,6 +68,7 @@
       "mark": "GATHER",
       "tools": ["Next.js", "Socket.IO", "Node.js", "MongoDB"],
       "description": "Gather is a real-time chat application for one-to-one and group conversations.",
+      "approach": "Cookie-based authentication and role permissions control access to conversations. Socket.IO delivers live message updates for direct and group chats, including file sharing.",
       "image": "",
       "url": "",
       "features": [
@@ -81,6 +84,7 @@
       "lead": "From application logs",
       "accent": "to possible causes.",
       "description": "LogIQ makes incident history searchable and helps developers investigate why a service failed.",
+      "approach": "Incident history is indexed for similarity search with PostgreSQL and pgvector. Developers can compare earlier symptoms with current logs and review AI-assisted root-cause analysis.",
       "features": [
         "Search for earlier incidents to compare similar symptoms.",
         "Use PostgreSQL and pgvector to retrieve relevant incident history.",
@@ -98,6 +102,7 @@
       "mark": "AGENTS",
       "tools": ["Python", "LangGraph", "LLMs"],
       "description": "Applications that connect language models with tools and retrieval to work through a sequence of tasks.",
+      "approach": "Each workflow breaks a request into steps, retrieves context before generating a response, and connects model decisions to application tools while tracking task state.",
       "image": "",
       "url": "",
       "features": [
